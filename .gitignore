@@ -1,0 +1,61 @@
+# Local assistant/tool state
+.agents/
+.codex/
+%SystemDrive%/
+
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Generated file manifests and comparisons
+transfer_manifests/*.csv
+transfer_manifests/*.diff.csv
+*.inspect.ndjson
+
+# Datasets and heavy training artifacts
+H36M_MCC_Baseline/datasets/
+H36M_MCC_Baseline/checkpoint/
+H36M_MCC_Baseline/checkpoints/
+H36M_MCC_Baseline/runs/
+H36M_MCC_Baseline/results/
+H36M_MCC_Baseline/formal_occlusion_runs/
+H36M_MCC_Baseline/platform_probe_runs/
+H36M_MCC_Baseline/step_profile_runs/
+H36M_MCC_Baseline/validation_profile_runs/
+H36M_MCC_Baseline/vis_results/
+
+# Historical/generated output trees kept outside source control
+cross/
+mirror/
+temp/
+platform_probe_runs/
+
+# Model weights, tensorboard events, and run logs
+*.pth
+*.pt
+*.ckpt
+*.onnx
+events.out.tfevents.*
+*.log
+*.out
+*.err
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Local screenshots / manual notes not part of the source baseline
+unnamed.jpg
