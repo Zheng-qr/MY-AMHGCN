@@ -1,8 +1,12 @@
 # MY-AMHGCN local cleanup decision list - 2026-07-12
 
 This began as a decision list. The first approved cleanup pass was applied on
-2026-07-13; see `LOCAL_DATA_OUTPUT_CLASSIFICATION_20260713.md` for the
+2026-07-13; see `docs/LOCAL_DATA_OUTPUT_CLASSIFICATION_20260713.md` for the
 post-cleanup data/output classification.
+
+Update: the historical `cross/`, `mirror/`, and `temp/` trees were later moved
+under `local_archive/historical_outputs/`. The older path references below are
+kept as cleanup-history context.
 
 ## Current state
 
@@ -67,10 +71,10 @@ These should be kept and are reasonable to include in Git unless noted.
 | `experiments/experiment_registry.csv` | Experiment ledger. | Keep |
 | `experiments/update_experiment_registry.py` | Registry updater. | Keep |
 | `experiments/notes/` | Experiment notes. | Keep |
-| `PROJECT_SYNC_GUIDE.md` | Manifest/local-server sync workflow. | Keep |
-| `PROJECT_ARCHITECTURE.md` | Navigation map, but one note is now stale; see section D. | Keep and fix |
-| `AMHGCN_KNOWN_ISSUES_AND_SOLUTIONS.md` | Troubleshooting ledger. | Keep |
-| `HPC_JOB_SCRIPT_AND_LOG_GUIDE.md` | Older scheduler-era guide; useful as historical runbook, but not current default. | Keep or mark archived |
+| `docs/PROJECT_SYNC_GUIDE.md` | Manifest/local-server sync workflow. | Keep |
+| `docs/PROJECT_ARCHITECTURE.md` | Navigation map, but one note is now stale; see section D. | Keep and fix |
+| `docs/AMHGCN_KNOWN_ISSUES_AND_SOLUTIONS.md` | Troubleshooting ledger. | Keep |
+| `docs/HPC_JOB_SCRIPT_AND_LOG_GUIDE.md` | Older scheduler-era guide; useful as historical runbook, but not current default. | Keep or mark archived |
 
 ## B. Must keep locally, but do not put in Git
 
@@ -106,7 +110,7 @@ generated intermediate files, empty logs, or superseded comparison artifacts.
 | `transfer_manifests/local_h36m_vs_server_h36m*.diff.csv` | Earlier comparison based on server subdirectory manifest | Superseded by root comparison. | Delete after baseline |
 | `transfer_manifests/local_vs_server_20260712_093514_093907.diff.csv` | Earlier raw compare against wrong server root | Misleading if used later. | Delete after baseline |
 | `transfer_manifests/local_server_compare_summary_20260712.md` | Earlier summary based on subdirectory manifest | Superseded by `local_server_root_compare_summary_20260712.md`. | Delete or keep only as history |
-| `H36M_MCC_Baseline/baseline_tree_depth2_20260712_130207.txt` | Generated tree snapshot | Redundant after `PROJECT_ARCHITECTURE.md`. | Delete after baseline |
+| `H36M_MCC_Baseline/baseline_tree_depth2_20260712_130207.txt` | Generated tree snapshot | Redundant after `docs/PROJECT_ARCHITECTURE.md`. | Delete after baseline |
 | `experiments/experiment_registry.xlsx.inspect.ndjson` | Inspection artifact for XLSX QA | Not needed for normal project work. | Delete after baseline if XLSX is trusted |
 
 ## D. Wrong or stale information to fix
@@ -116,10 +120,10 @@ future work.
 
 | Path | Issue | Suggested action |
 | --- | --- | --- |
-| `PROJECT_ARCHITECTURE.md` | Note still says the `.git` directory is incomplete. That was true earlier, but Git has now been initialized. | Update the note before first commit |
+| `docs/PROJECT_ARCHITECTURE.md` | Note still says the `.git` directory is incomplete. That was true earlier, but Git has now been initialized. | Update the note before first commit |
 | `transfer_manifests/local_server_compare_summary_20260712.md` | Based on the earlier server manifest generated from `H36M_MCC_Baseline`, not project root. | Delete or mark superseded |
-| `ENV_ONLY_README.md` | Older environment-only / scheduler-era instructions mention old paths and `jsub`; current workflow is direct server training unless requested otherwise. | Keep only if marked historical, or move to archive |
-| `HPC_JOB_SCRIPT_AND_LOG_GUIDE.md` | Still useful as a runbook, but scheduler-oriented history should not be treated as current default. | Keep, but optionally add a note that current default is direct-server training |
+| `docs/ENV_ONLY_README.md` | Older environment-only / scheduler-era instructions mention old paths and `jsub`; current workflow is direct server training unless requested otherwise. | Keep only if marked historical, or move to archive |
+| `docs/HPC_JOB_SCRIPT_AND_LOG_GUIDE.md` | Still useful as a runbook, but scheduler-oriented history should not be treated as current default. | Keep, but optionally add a note that current default is direct-server training |
 
 ## E. Optional archive or delete after you decide
 
@@ -145,7 +149,7 @@ take space or clutter the baseline decision.
 | `H36M_MCC_Baseline/plot_exp1_comprehensive.py` | Uses `Comprehensive_Autoregressive_Data.csv` | Plotting helper, not current training source. | Keep if paper plot needed |
 | `H36M_MCC_Baseline/plot_exp1_kinematics.py` | Plotting helper | Not current training source. | Keep if paper plot needed |
 | `H36M_MCC_Baseline/verify_first_pass.py` | Generates `Fig_First_Pass_Autopsy.png`; command appears in stray text note | Verification/figure helper. | Keep if still useful |
-| `H36M_MCC_Baseline/OCCLUSION_TRAINING_MODIFICATION_REPORT.md` | Local-only report | Historical explanation of occlusion edits. | Keep or archive |
+| `docs/OCCLUSION_TRAINING_MODIFICATION_REPORT.md` | Local-only report | Historical explanation of occlusion edits. | Keep or archive |
 | `H36M_MCC_Baseline/datasets/h36m/h36m_point_visualizer.py` and related point-table/images | Dataset visualization helper and generated docs/images | Useful for skeleton inspection but not training-critical. | Keep if you still inspect joint mappings |
 | `experiments/experiment_registry.xlsx` and preview PNG | Human-friendly registry view | CSV is source of truth; XLSX/preview are convenience outputs. | Keep or regenerate later |
 | `unnamed.jpg` | Old terminal screenshot | Not referenced by source/docs; likely old debugging screenshot. | Delete if no need to view old terminal state |
@@ -169,7 +173,7 @@ If you want the safest first action, approve only this batch:
 2. Delete 0-byte logs in `cross/` and `mirror/`.
 3. Delete superseded `transfer_manifests` intermediate CSV/diff files from the earlier subdirectory comparison.
 4. Delete or archive `H36M_MCC_Baseline/baseline_tree_depth2_20260712_130207.txt`.
-5. Update the stale `.git` note in `PROJECT_ARCHITECTURE.md`.
+5. Update the stale `.git` note in `docs/PROJECT_ARCHITECTURE.md`.
 
 After that, make the first Git baseline commit. Larger historical-output
 cleanup (`temp/`, `cross/`, `mirror/`, checkpoint pruning) should be a second

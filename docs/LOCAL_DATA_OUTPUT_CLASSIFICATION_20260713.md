@@ -64,10 +64,10 @@ These are required data or experiment evidence. They should stay out of Git.
 | Datasets | `H36M_MCC_Baseline/datasets/` | 382 files, about 1302.73 MB | Required for local training/evaluation and dataset inspection. |
 | Checkpoints | `H36M_MCC_Baseline/checkpoint/` | 57 files, about 442.96 MB | Historical local model weights/logs; keep unless pruning is approved later. |
 | TensorBoard runs | `H36M_MCC_Baseline/runs/` | 2 files, very small | Local event output, optional but preserved. |
-| Historical cross output | `cross/` | 23 files, about 194.39 MB | Historical cross-ablation output; preserved as data. |
-| Historical mirror output | `mirror/` | 18 files, about 144.33 MB | Historical mirror-ablation output; preserved as data. |
-| Old temporary checkpoints | `temp/check_points/` | 56 files, about 444.52 MB | Old checkpoints; preserved because they are output/data, not loose code. |
-| Old TensorBoard events | `temp/runs/` | 6 files, about 0.76 MB | Old temporary TensorBoard output; preserved for now. |
+| Historical cross output | `local_archive/historical_outputs/cross/` | 23 files, about 194.39 MB | Historical cross-ablation output; preserved as data. |
+| Historical mirror output | `local_archive/historical_outputs/mirror/` | 18 files, about 144.33 MB | Historical mirror-ablation output; preserved as data. |
+| Old temporary checkpoints | `local_archive/historical_outputs/temp/check_points/` | 56 files, about 444.52 MB | Old checkpoints; preserved because they are output/data, not loose code. |
+| Old TensorBoard events | `local_archive/historical_outputs/temp/runs/` | 6 files, about 0.76 MB | Old temporary TensorBoard output; preserved for now. |
 
 ## Checkpoint/output subcategories
 
@@ -90,14 +90,14 @@ These are required data or experiment evidence. They should stay out of Git.
 | `H36M_MCC_Baseline/results/vis_results/` | 8 | about 7.56 MB | Historical visual figures; keep. |
 | `H36M_MCC_Baseline/results/comparison_with_raw_data/` | 32 | about 11.77 MB | Comparison figures; keep. |
 
-### Root historical outputs
+### Local archive historical outputs
 
 | Path | Files | Size | Classification |
 | --- | ---: | ---: | --- |
-| `cross/` | 23 | about 194.39 MB | Historical output; preserved. |
-| `mirror/` | 18 | about 144.33 MB | Historical output; preserved. |
-| `temp/check_points/` | 56 | about 444.52 MB | Old checkpoint output; preserved for now. |
-| `temp/runs/` | 6 | about 0.76 MB | Old TensorBoard output; preserved for now. |
+| `local_archive/historical_outputs/cross/` | 23 | about 194.39 MB | Historical output; preserved. |
+| `local_archive/historical_outputs/mirror/` | 18 | about 144.33 MB | Historical output; preserved. |
+| `local_archive/historical_outputs/temp/check_points/` | 56 | about 444.52 MB | Old checkpoint output; preserved for now. |
+| `local_archive/historical_outputs/temp/runs/` | 6 | about 0.76 MB | Old TensorBoard output; preserved for now. |
 | `platform_probe_runs/` | 9 | about 0.06 MB | Root-level legacy probe output; duplicate-ish location, but preserved for now. |
 
 ## Current source/baseline boundary
@@ -119,19 +119,17 @@ Do not include in Git:
 - `H36M_MCC_Baseline/datasets/`
 - `H36M_MCC_Baseline/checkpoint/`
 - `H36M_MCC_Baseline/runs/`
-- `cross/`
-- `mirror/`
-- `temp/`
+- `local_archive/`
 - `platform_probe_runs/`
 
 ## Still needs user decision
 
 These were intentionally not deleted:
 
-1. `temp/check_points/`
+1. `local_archive/historical_outputs/temp/check_points/`
    - Large, old checkpoint output. Delete later only if you confirm the old
      models are not needed.
-2. `cross/` and `mirror/`
+2. `local_archive/historical_outputs/cross/` and `local_archive/historical_outputs/mirror/`
    - Historical ablation outputs. Keep if any paper/audit table depends on
      them.
 3. `H36M_MCC_Baseline/checkpoint/train_H36M_baseline_bs256_num64_reverseweight0.0_2026_06_30_09H_16M_31S/`

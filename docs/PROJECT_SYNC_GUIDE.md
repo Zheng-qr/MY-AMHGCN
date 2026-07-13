@@ -15,7 +15,7 @@
 | 提交脚本 | `scripts/` | `~/MY-AMHGCN/scripts/` |
 | 实验登记 | `experiments/` | `~/MY-AMHGCN/experiments/` |
 | H36M 配置/数据说明 | `H36M_MCC_Baseline/datasets_setting/`、`H36M_MCC_Baseline/datasets/h36m/` | 同名目录 |
-| 训练输出 | `cross/`、`mirror/`、`temp/check_points/`、`H36M_MCC_Baseline/results/` | 以服务器实际输出目录为准 |
+| 训练输出 | `local_archive/historical_outputs/cross/`、`local_archive/historical_outputs/mirror/`、`local_archive/historical_outputs/temp/check_points/`、`H36M_MCC_Baseline/results/` | 以服务器实际输出目录为准 |
 
 原则：代码、脚本、实验登记表优先同步；checkpoint、TensorBoard、图片、临时日志只下载“论文需要或排错需要”的那部分。
 

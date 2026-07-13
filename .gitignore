@@ -35,6 +35,7 @@ H36M_MCC_Baseline/validation_profile_runs/
 H36M_MCC_Baseline/vis_results/
 
 # Historical/generated output trees kept outside source control
+local_archive/
 cross/
 mirror/
 temp/

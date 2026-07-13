@@ -11,20 +11,20 @@ MY-AMHGCN/
 |-- H36M_MCC_Baseline/       Main H36M training module
 |-- scripts/                 Reusable local and HPC helper scripts
 |-- experiments/             Experiment registry, notes, and updater
+|-- docs/                    Project guides, cleanup notes, and runbooks
 |-- transfer_manifests/      Local/server file-inventory CSVs
-|-- cross/                   Historical cross-ablation outputs
-|-- mirror/                  Historical mirror-ablation outputs
-|-- temp/                    Historical temporary checkpoints and artifacts
+|-- local_archive/           Local-only historical/heavy output archive
 |-- platform_probe_runs/     Legacy root-level platform-probe outputs; do not add new runs here
-|-- PROJECT_SYNC_GUIDE.md    Local/server synchronization workflow
-|-- HPC_JOB_SCRIPT_AND_LOG_GUIDE.md
-|-- AMHGCN_KNOWN_ISSUES_AND_SOLUTIONS.md
-`-- PROJECT_ARCHITECTURE.md  This document
+`-- PROJECT_STRUCTURE_INDEX.md  Quick lookup map for this repository
 ```
 
-The `cross/`, `mirror/`, and `temp/` folders contain historical material and
-are intentionally left in place. Their full checkpoint trees are local-only.
+The historical `cross/`, `mirror/`, and `temp/` trees now live under
+`local_archive/historical_outputs/`. Their full checkpoint trees are local-only.
 New H36M work should use the directories inside `H36M_MCC_Baseline/` instead.
+
+Most project-level documents now live in `docs/` so the repository root stays
+focused on source, experiments, scripts, manifests, and the quick structure
+index.
 
 ## Main Training Module
 
@@ -45,7 +45,7 @@ H36M_MCC_Baseline/
 |-- step_profile_runs/       Per-step performance profiling output
 |-- validation_profile_runs/ Validation-cycle profiling output
 |-- vis_results/             Generated visualizations
-`-- *.py / *.png / *.csv     Legacy analysis and visualization helpers
+`-- *.py / *.png / *.csv     Training entries plus legacy analysis helpers
 ```
 
 The root-level analysis scripts and figures inside this module are retained as
@@ -118,6 +118,14 @@ descriptions. Raw datasets and model checkpoints remain outside Git.
 
 Use `transfer_manifests/` to compare the local source release with the server
 copy before submitting a job.
+
+Detailed sync and cleanup notes live in:
+
+```text
+docs/PROJECT_SYNC_GUIDE.md
+docs/LOCAL_DATA_OUTPUT_CLASSIFICATION_20260713.md
+docs/LOCAL_CLEANUP_DECISION_LIST_20260712.md
+```
 
 ## Notes
 
