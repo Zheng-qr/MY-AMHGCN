@@ -50,6 +50,19 @@ events.out.tfevents.*
 *.out
 *.err
 
+# Small curated experiment-result evidence uploaded to GitHub.
+# Keep these overrides after the generic output/log ignores above.
+!H36M_MCC_Baseline/results/
+!H36M_MCC_Baseline/results/**
+!H36M_MCC_Baseline/platform_probe_runs/
+!H36M_MCC_Baseline/platform_probe_runs/**
+!H36M_MCC_Baseline/step_profile_runs/
+!H36M_MCC_Baseline/step_profile_runs/**
+!H36M_MCC_Baseline/validation_profile_runs/
+!H36M_MCC_Baseline/validation_profile_runs/**
+!H36M_MCC_Baseline/vis_results/
+!H36M_MCC_Baseline/vis_results/**
+
 # OS/editor noise
 .DS_Store
 Thumbs.db

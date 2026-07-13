@@ -23,8 +23,8 @@ MY-AMHGCN/
 ```
 
 The `cross/`, `mirror/`, and `temp/` folders contain historical material and
-are intentionally left in place. New H36M work should use the directories
-inside `H36M_MCC_Baseline/` instead.
+are intentionally left in place. Their full checkpoint trees are local-only.
+New H36M work should use the directories inside `H36M_MCC_Baseline/` instead.
 
 ## Main Training Module
 
@@ -96,18 +96,33 @@ scripts/README_h36m_occlusion_train.md
 experiments/
 ```
 
-Do not copy `datasets/`, `checkpoint/`, `results/`, `runs/`, profiling output,
-or visualizations into each new release. The new release should link to the
-existing server dataset and produce its own fresh outputs.
+Do not copy `datasets/`, `checkpoint/`, `runs/`, or full historical output
+trees into each new server release. The new release should link to the existing
+server dataset and produce its own fresh outputs.
+
+The GitHub repository does include a curated small result archive for the
+historical experiments:
+
+```text
+H36M_MCC_Baseline/results/
+H36M_MCC_Baseline/vis_results/
+H36M_MCC_Baseline/platform_probe_runs/
+H36M_MCC_Baseline/step_profile_runs/
+H36M_MCC_Baseline/validation_profile_runs/
+experiments/EXPERIMENT_RESULTS_AND_DATA.md
+experiments/result_data_manifest.csv
+```
+
+These files are the uploaded result evidence and experiment-name-linked data
+descriptions. Raw datasets and model checkpoints remain outside Git.
 
 Use `transfer_manifests/` to compare the local source release with the server
 copy before submitting a job.
 
 ## Notes
 
-- Git has been initialized locally on `main`, but the first baseline commit has
-  not been created yet. Use the manifest workflow to finish local/server
-  reconciliation before committing the baseline.
+- The first GitHub baseline exists on `main` as
+  `baseline: initialize MY-AMHGCN source`.
 - Scheduler completion alone is not an experiment result. Check the job's
   `.out` and `.err`, generated checkpoint, evaluation CSVs, and registry row.
 - Keep historical folders in place unless a future archival pass is explicitly

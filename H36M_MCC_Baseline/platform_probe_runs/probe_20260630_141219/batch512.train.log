@@ -1,0 +1,189 @@
+abs_dir : /public/home/202403080130/MY-AMHGCN/H36M_MCC_Baseline/models
+parent_dir_of_curpath : /public/home/202403080130/MY-AMHGCN/H36M_MCC_Baseline/models/config.py
+this_dir : models
+project_dir : /public/home/202403080130/MY-AMHGCN/H36M_MCC_Baseline
+checkpoint : /public/home/202403080130/MY-AMHGCN/H36M_MCC_Baseline/checkpoint
+motion : {'input_length': 50, 'input_length_dct': 50, 'target_length_train': 10, 'target_length_eval': 25, 'dim': 66}
+data_aug : True
+deriv_input : True
+deriv_output : True
+use_relative_loss : True
+use_identity_loss : True
+pre_dct : False
+post_dct : False
+motion_mlp : {'hidden_dim': 66, 'seq_len': 50, 'num_layers': 64, 'with_normalization': True, 'spatial_fc_only': False, 'norm_axis': 'spatial'}
+ablation_mode : baseline
+batch_size : 512
+num_workers : 0
+cos_lr_max : 1e-05
+cos_lr_min : 5e-08
+cos_lr_total_iters : 600
+weight_decay : 0.0001
+model_pth : None
+shift_step : 1
+print_every : 100
+save_every : 100
+h36m : {'node_n': 22, 'joint_level_edge': [(0, 1), (1, 2), (2, 3), (0, 8), (8, 4), (4, 5), (5, 6), (6, 7), (8, 9), (9, 10), (10, 11), (9, 17), (17, 18), (18, 19), (19, 20), (19, 21), (9, 12), (12, 13), (13, 14), (14, 15), (14, 16)], 'part_level_edge': [(0, 1), (1, 2, 3), (0, 8), (8, 4), (4, 5), (5, 6, 7), (8, 9), (9, 10, 11), (9, 17), (17, 18), (18, 19), (19, 20, 21), (9, 12), (12, 13), (13, 14), (14, 15, 16)], 'pose_level_edge': [(0, 1, 2, 3), (0, 8), (8, 4), (4, 5, 6, 7), (8, 9, 10, 11), (9, 17), (17, 18, 19, 20, 21), (9, 12), (12, 13, 14, 15, 16)], 'sym_mirror': [(0, 4), (1, 5), (2, 6), (3, 7), (12, 17), (13, 18), (14, 19), (15, 20), (16, 21)], 'sym_cross': [(12, 13, 14, 15, 16, 0, 1, 2, 3), (17, 18, 19, 20, 21, 4, 5, 6, 7)], 'sym_centric': [(3, 7, 14, 19, 8), (2, 6, 13, 18, 9), (16, 21, 15, 20, 8)]}
+CMU_Mocap : {'node_n': 25, 'joint_level_edge': [(0, 1), (1, 2), (2, 3), (0, 8), (4, 5), (5, 6), (6, 7), (4, 8), (8, 9), (9, 10), (10, 11), (11, 12), (9, 13), (13, 14), (14, 15), (15, 18), (15, 16), (16, 17), (9, 19), (19, 20), (20, 21), (21, 24), (21, 22), (22, 23)], 'part_level_edge': [(0, 1), (1, 2, 3), (0, 8), (4, 5), (5, 6, 7), (4, 8), (8, 9), (9, 10), (10, 11), (11, 12), (9, 13), (13, 14), (14, 15), (15, 18, 16, 17), (9, 19), (19, 20), (20, 21), (21, 24, 22, 23)], 'pose_level_edge': [(0, 1, 2, 3), (0, 8), (4, 5, 6, 7), (4, 8), (8, 9, 10, 11, 12), (9, 13), (13, 14, 15, 16, 17, 18), (9, 19), (19, 20, 21, 24, 22, 23)]}
+_3DPW : {'node_n': 23, 'joint_level_edge': [(0, 3), (3, 6), (6, 9), (0, 2), (1, 4), (4, 7), (7, 10), (1, 2), (2, 5), (5, 8), (8, 11), (11, 14), (8, 13), (13, 16), (16, 18), (18, 20), (20, 22), (8, 12), (12, 15), (15, 17), (17, 19), (19, 21)], 'part_level_edge': [(0, 3), (3, 6, 9), (0, 2), (1, 4), (4, 7, 10), (1, 2), (2, 5), (5, 8), (8, 11, 14), (8, 13), (13, 16), (16, 18), (18, 20), (20, 22), (8, 12), (12, 15), (15, 17), (17, 19), (19, 21)], 'pose_level_edge': [(0, 3, 6, 9), (0, 2), (1, 4, 7, 10), (1, 2), (2, 5), (5, 8), (8, 11, 14), (8, 13), (13, 16), (16, 18, 20, 22), (8, 12), (12, 15), (15, 17, 19, 21)]}
+_curUsed : {'node_n': 22, 'joint_level_edge': [(0, 1), (1, 2), (2, 3), (0, 8), (8, 4), (4, 5), (5, 6), (6, 7), (8, 9), (9, 10), (10, 11), (9, 17), (17, 18), (18, 19), (19, 20), (19, 21), (9, 12), (12, 13), (13, 14), (14, 15), (14, 16)], 'part_level_edge': [(0, 1), (1, 2, 3), (0, 8), (8, 4), (4, 5), (5, 6, 7), (8, 9), (9, 10, 11), (9, 17), (17, 18), (18, 19), (19, 20, 21), (9, 12), (12, 13), (13, 14), (14, 15, 16)], 'pose_level_edge': [(0, 1, 2, 3), (0, 8), (8, 4), (4, 5, 6, 7), (8, 9, 10, 11), (9, 17), (17, 18, 19, 20, 21), (9, 12), (12, 13, 14, 15, 16)], 'sym_mirror': [(0, 4), (1, 5), (2, 6), (3, 7), (12, 17), (13, 18), (14, 19), (15, 20), (16, 21)], 'sym_cross': [(12, 13, 14, 15, 16, 0, 1, 2, 3), (17, 18, 19, 20, 21, 4, 5, 6, 7)], 'sym_centric': [(3, 7, 14, 19, 8), (2, 6, 13, 18, 9), (16, 21, 15, 20, 8)]}
+reverse_weight : 0.0
+Reading subject 1, action walking, subaction 1
+Reading subject 1, action walking, subaction 2
+Reading subject 1, action eating, subaction 1
+Reading subject 1, action eating, subaction 2
+Reading subject 1, action smoking, subaction 1
+Reading subject 1, action smoking, subaction 2
+Reading subject 1, action discussion, subaction 1
+Reading subject 1, action discussion, subaction 2
+Reading subject 1, action directions, subaction 1
+Reading subject 1, action directions, subaction 2
+Reading subject 1, action greeting, subaction 1
+Reading subject 1, action greeting, subaction 2
+Reading subject 1, action phoning, subaction 1
+Reading subject 1, action phoning, subaction 2
+Reading subject 1, action posing, subaction 1
+Reading subject 1, action posing, subaction 2
+Reading subject 1, action purchases, subaction 1
+Reading subject 1, action purchases, subaction 2
+Reading subject 1, action sitting, subaction 1
+Reading subject 1, action sitting, subaction 2
+Reading subject 1, action sittingdown, subaction 1
+Reading subject 1, action sittingdown, subaction 2
+Reading subject 1, action takingphoto, subaction 1
+Reading subject 1, action takingphoto, subaction 2
+Reading subject 1, action waiting, subaction 1
+Reading subject 1, action waiting, subaction 2
+Reading subject 1, action walkingdog, subaction 1
+Reading subject 1, action walkingdog, subaction 2
+Reading subject 1, action walkingtogether, subaction 1
+Reading subject 1, action walkingtogether, subaction 2
+Reading subject 6, action walking, subaction 1
+Reading subject 6, action walking, subaction 2
+Reading subject 6, action eating, subaction 1
+Reading subject 6, action eating, subaction 2
+Reading subject 6, action smoking, subaction 1
+Reading subject 6, action smoking, subaction 2
+Reading subject 6, action discussion, subaction 1
+Reading subject 6, action discussion, subaction 2
+Reading subject 6, action directions, subaction 1
+Reading subject 6, action directions, subaction 2
+Reading subject 6, action greeting, subaction 1
+Reading subject 6, action greeting, subaction 2
+Reading subject 6, action phoning, subaction 1
+Reading subject 6, action phoning, subaction 2
+Reading subject 6, action posing, subaction 1
+Reading subject 6, action posing, subaction 2
+Reading subject 6, action purchases, subaction 1
+Reading subject 6, action purchases, subaction 2
+Reading subject 6, action sitting, subaction 1
+Reading subject 6, action sitting, subaction 2
+Reading subject 6, action sittingdown, subaction 1
+Reading subject 6, action sittingdown, subaction 2
+Reading subject 6, action takingphoto, subaction 1
+Reading subject 6, action takingphoto, subaction 2
+Reading subject 6, action waiting, subaction 1
+Reading subject 6, action waiting, subaction 2
+Reading subject 6, action walkingdog, subaction 1
+Reading subject 6, action walkingdog, subaction 2
+Reading subject 6, action walkingtogether, subaction 1
+Reading subject 6, action walkingtogether, subaction 2
+Reading subject 7, action walking, subaction 1
+Reading subject 7, action walking, subaction 2
+Reading subject 7, action eating, subaction 1
+Reading subject 7, action eating, subaction 2
+Reading subject 7, action smoking, subaction 1
+Reading subject 7, action smoking, subaction 2
+Reading subject 7, action discussion, subaction 1
+Reading subject 7, action discussion, subaction 2
+Reading subject 7, action directions, subaction 1
+Reading subject 7, action directions, subaction 2
+Reading subject 7, action greeting, subaction 1
+Reading subject 7, action greeting, subaction 2
+Reading subject 7, action phoning, subaction 1
+Reading subject 7, action phoning, subaction 2
+Reading subject 7, action posing, subaction 1
+Reading subject 7, action posing, subaction 2
+Reading subject 7, action purchases, subaction 1
+Reading subject 7, action purchases, subaction 2
+Reading subject 7, action sitting, subaction 1
+Reading subject 7, action sitting, subaction 2
+Reading subject 7, action sittingdown, subaction 1
+Reading subject 7, action sittingdown, subaction 2
+Reading subject 7, action takingphoto, subaction 1
+Reading subject 7, action takingphoto, subaction 2
+Reading subject 7, action waiting, subaction 1
+Reading subject 7, action waiting, subaction 2
+Reading subject 7, action walkingdog, subaction 1
+Reading subject 7, action walkingdog, subaction 2
+Reading subject 7, action walkingtogether, subaction 1
+Reading subject 7, action walkingtogether, subaction 2
+Reading subject 8, action walking, subaction 1
+Reading subject 8, action walking, subaction 2
+Reading subject 8, action eating, subaction 1
+Reading subject 8, action eating, subaction 2
+Reading subject 8, action smoking, subaction 1
+Reading subject 8, action smoking, subaction 2
+Reading subject 8, action discussion, subaction 1
+Reading subject 8, action discussion, subaction 2
+Reading subject 8, action directions, subaction 1
+Reading subject 8, action directions, subaction 2
+Reading subject 8, action greeting, subaction 1
+Reading subject 8, action greeting, subaction 2
+Reading subject 8, action phoning, subaction 1
+Reading subject 8, action phoning, subaction 2
+Reading subject 8, action posing, subaction 1
+Reading subject 8, action posing, subaction 2
+Reading subject 8, action purchases, subaction 1
+Reading subject 8, action purchases, subaction 2
+Reading subject 8, action sitting, subaction 1
+Reading subject 8, action sitting, subaction 2
+Reading subject 8, action sittingdown, subaction 1
+Reading subject 8, action sittingdown, subaction 2
+Reading subject 8, action takingphoto, subaction 1
+Reading subject 8, action takingphoto, subaction 2
+Reading subject 8, action waiting, subaction 1
+Reading subject 8, action waiting, subaction 2
+Reading subject 8, action walkingdog, subaction 1
+Reading subject 8, action walkingdog, subaction 2
+Reading subject 8, action walkingtogether, subaction 1
+Reading subject 8, action walkingtogether, subaction 2
+Reading subject 9, action walking, subaction 1
+Reading subject 9, action walking, subaction 2
+Reading subject 9, action eating, subaction 1
+Reading subject 9, action eating, subaction 2
+Reading subject 9, action smoking, subaction 1
+Reading subject 9, action smoking, subaction 2
+Reading subject 9, action discussion, subaction 1
+Reading subject 9, action discussion, subaction 2
+Reading subject 9, action directions, subaction 1
+Reading subject 9, action directions, subaction 2
+Reading subject 9, action greeting, subaction 1
+Reading subject 9, action greeting, subaction 2
+Reading subject 9, action phoning, subaction 1
+Reading subject 9, action phoning, subaction 2
+Reading subject 9, action posing, subaction 1
+Reading subject 9, action posing, subaction 2
+Reading subject 9, action purchases, subaction 1
+Reading subject 9, action purchases, subaction 2
+Reading subject 9, action sitting, subaction 1
+Reading subject 9, action sitting, subaction 2
+Reading subject 9, action sittingdown, subaction 1
+Reading subject 9, action sittingdown, subaction 2
+Reading subject 9, action takingphoto, subaction 1
+Reading subject 9, action takingphoto, subaction 2
+Reading subject 9, action waiting, subaction 1
+Reading subject 9, action waiting, subaction 2
+Reading subject 9, action walkingdog, subaction 1
+Reading subject 9, action walkingdog, subaction 2
+Reading subject 9, action walkingtogether, subaction 1
+Reading subject 9, action walkingtogether, subaction 2
+iter:100   loss:0.0891558812558651
+iter:200   loss:0.07583675353378057
+iter:300   loss:0.07478520838604867
+iter:400   loss:0.06936895603370533
+iter:500   loss:0.06223050480131625
+iter: 500
+Mean Error: [ 15.87153333  32.47353333  63.37513333  75.8262      95.41833333
+ 110.13706667 121.6546     128.9534    ]
+iter:600   loss:0.05852219249805255

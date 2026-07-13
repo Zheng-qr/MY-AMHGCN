@@ -40,6 +40,21 @@ Post-cleanup source manifest:
 - Scope: 62 source/documentation files, with datasets and historical outputs
   excluded by the updated manifest rules.
 
+## Uploaded small result evidence
+
+These experiment-result artifacts are now suitable for GitHub because they are
+small, interpretable without the raw dataset, and tied to experiment names by
+`experiments/EXPERIMENT_RESULTS_AND_DATA.md` plus
+`experiments/result_data_manifest.csv`.
+
+| Category | Path | Why upload |
+| --- | --- | --- |
+| Result tables/figures | `H36M_MCC_Baseline/results/` | Historical H36M baseline/centric/cross/mirror result CSVs and comparison figures. |
+| Generated skeleton views | `H36M_MCC_Baseline/vis_results/` | Small baseline/original visual evidence. |
+| Step profiling | `H36M_MCC_Baseline/step_profile_runs/` | Small training-step profiling evidence. |
+| Validation profiling | `H36M_MCC_Baseline/validation_profile_runs/` | Small validation-cycle profiling evidence. |
+| Module probe outputs | `H36M_MCC_Baseline/platform_probe_runs/` | Small hardware/batch-size probe archive. |
+
 ## Keep locally, do not commit to Git
 
 These are required data or experiment evidence. They should stay out of Git.
@@ -48,12 +63,7 @@ These are required data or experiment evidence. They should stay out of Git.
 | --- | --- | --- | --- |
 | Datasets | `H36M_MCC_Baseline/datasets/` | 382 files, about 1302.73 MB | Required for local training/evaluation and dataset inspection. |
 | Checkpoints | `H36M_MCC_Baseline/checkpoint/` | 57 files, about 442.96 MB | Historical local model weights/logs; keep unless pruning is approved later. |
-| Result tables/figures | `H36M_MCC_Baseline/results/` | 44 files, about 19.34 MB | Historical result CSVs and paper/debug figures. |
-| Step profiling | `H36M_MCC_Baseline/step_profile_runs/` | 9 files, about 0.17 MB | Local profiling evidence; small. |
-| Validation profiling | `H36M_MCC_Baseline/validation_profile_runs/` | 4 files, very small | Validation-cycle evidence; small. |
-| Module probe outputs | `H36M_MCC_Baseline/platform_probe_runs/` | 9 files, about 0.06 MB | Module-local hardware probe archive. |
 | TensorBoard runs | `H36M_MCC_Baseline/runs/` | 2 files, very small | Local event output, optional but preserved. |
-| Generated skeleton views | `H36M_MCC_Baseline/vis_results/` | 2 files, about 2.43 MB | Visual output from H36M evaluation. |
 | Historical cross output | `cross/` | 23 files, about 194.39 MB | Historical cross-ablation output; preserved as data. |
 | Historical mirror output | `mirror/` | 18 files, about 144.33 MB | Historical mirror-ablation output; preserved as data. |
 | Old temporary checkpoints | `temp/check_points/` | 56 files, about 444.52 MB | Old checkpoints; preserved because they are output/data, not loose code. |
@@ -108,12 +118,7 @@ Do not include in Git:
 
 - `H36M_MCC_Baseline/datasets/`
 - `H36M_MCC_Baseline/checkpoint/`
-- `H36M_MCC_Baseline/results/`
 - `H36M_MCC_Baseline/runs/`
-- `H36M_MCC_Baseline/step_profile_runs/`
-- `H36M_MCC_Baseline/validation_profile_runs/`
-- `H36M_MCC_Baseline/platform_probe_runs/`
-- `H36M_MCC_Baseline/vis_results/`
 - `cross/`
 - `mirror/`
 - `temp/`
